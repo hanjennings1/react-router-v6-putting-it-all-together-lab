@@ -7,7 +7,7 @@ function MovieCard() {
   if (!director) return <h2>Director not found.</h2>
 
   const movie = director.movies.find((m) => String(m.id) === movieId)
-  if (!movie) return <h2>Movie not found.</h2>
+  if (!movie) return <h2>Movie not found.</h2> // handles invalid movie IDs gracefully
 
   return (
     <div>

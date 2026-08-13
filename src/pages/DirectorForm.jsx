@@ -1,14 +1,16 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom" // lets us navigate programmatically, outside of a click
+import { useNavigate } from "react-router-dom"
 
 function DirectorForm() {
   const [name, setName] = useState("")
   const [bio, setBio] = useState("")
-  const navigate = useNavigate() // returns a function we can call to change routes
+  const navigate = useNavigate() // function used to redirect after successful submit
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const newDirector = { name, bio, movies: [] }
+
+    // POST the new director to the server
     fetch("http://localhost:4000/directors", {
       method: "POST",
       headers: {

@@ -1,14 +1,14 @@
 import { Link, Outlet, useParams, useOutletContext } from 'react-router-dom'
 
 function DirectorCard() {
-  const { id } = useParams() // grabs the :id from the URL, e.g. "/directors/3" -> id = "3"
+  const { id } = useParams() // grabs :id from the URL, e.g. "/directors/3" -> id = "3"
   const { directors, setDirectors } = useOutletContext() // received from DirectorContainer
 
-  // useParams always gives a string, so compare as strings to be safe
+  // useParams always returns a string, so compare as strings
   const director = directors.find((d) => String(d.id) === id)
 
   if (!director) {
-    return <h2>Director not found.</h2>
+    return <h2>Director not found.</h2> // handles invalid director IDs gracefully
   }
 
   return (
@@ -24,7 +24,7 @@ function DirectorCard() {
         ))}
       </ul>
       <Link to={`movies/new`}>Add New Movie</Link>
-      {/* pass the resolved director (plus setDirectors, in case a child needs to update it) further down */}
+      {/* pass resolved director (+ shared state) down to movie routes */}
       <Outlet context={{ director, setDirectors, directors }} />
     </div>
   )

@@ -1,5 +1,5 @@
 import './NavBar.css'
-import { NavLink } from 'react-router-dom' // like Link, but knows when it's "active"
+import { NavLink } from 'react-router-dom' // like Link, but knows when it's the active route
 
 function NavBar() {
   return (

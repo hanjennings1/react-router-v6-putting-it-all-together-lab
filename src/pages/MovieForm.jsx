@@ -19,7 +19,8 @@ function MovieForm() {
       time: parseInt(time),
       genres: genres.split(",").map((genre) => genre.trim()),
     }
-    // was using an undefined "id" before -- now using director.id from context
+
+    // PATCH the director's movie list to include the new movie
     fetch(`http://localhost:4000/directors/${director.id}`, {
       method: "PATCH",
       headers: {
@@ -33,9 +34,9 @@ function MovieForm() {
     })
     .then(data => {
       console.log(data)
-      // update the shared directors state so the new movie shows up everywhere without a refetch
+      // keep shared directors state in sync so the new movie shows up without a refetch
       setDirectors(directors.map(d => d.id === data.id ? data : d))
-      navigate(`/directors/${director.id}/movies/${newMovie.id}`)
+      navigate(`/directors/${director.id}/movies/${newMovie.id}`) // redirect to the new movie's page
     })
     .catch(console.log)
   }

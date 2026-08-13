@@ -1,5 +1,6 @@
 import NavBar from '../components/NavBar'
 
+// catch-all page rendered by App.jsx's wildcard ("*") route
 function ErrorPage() {
   return (
     <>
