@@ -1,8 +1,11 @@
-import { Outlet } from 'react-router-dom'
+import { Link, Outlet, useParams, useOutletContext } from 'react-router-dom'
 
 function DirectorCard() {
-  // Replace me
-  const director = null
+  const { id } = useParams() // grabs the :id from the URL, e.g. "/directors/3" -> id = "3"
+  const { directors, setDirectors } = useOutletContext() // received from DirectorContainer
+
+  // useParams always gives a string, so compare as strings to be safe
+  const director = directors.find((d) => String(d.id) === id)
 
   if (!director) {
     return <h2>Director not found.</h2>
@@ -16,12 +19,13 @@ function DirectorCard() {
       <ul>
         {director.movies.map((movie) => (
           <li key={movie.id}>
-            <a>{movie.title}</a>
+            <Link to={`movies/${movie.id}`}>{movie.title}</Link>
           </li>
         ))}
       </ul>
       <Link to={`movies/new`}>Add New Movie</Link>
-      <Outlet /> {/* MovieForm or MovieCard renders here depending on the URL */}
+      {/* pass the resolved director (plus setDirectors, in case a child needs to update it) further down */}
+      <Outlet context={{ director, setDirectors, directors }} />
     </div>
   )
 }

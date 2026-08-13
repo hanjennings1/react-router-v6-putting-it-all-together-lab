@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../components/NavBar';
-import { Outlet } from 'react-router-dom'; // renders whichever child route matches
+import { Outlet } from 'react-router-dom';
 
 const DirectorContainer = () => {
     const [directors, setDirectors] = useState([])
@@ -20,7 +20,8 @@ const DirectorContainer = () => {
             <NavBar />
             <main>
                 <h1>Welcome to the Director's Directory!</h1>
-                <Outlet /> {/* DirectorList, DirectorForm, or DirectorCard renders here depending on the URL */}
+                {/* context is available to ANY nested route, no matter how deep, via useOutletContext */}
+                <Outlet context={{ directors, setDirectors }} />
             </main>
         </>
     );

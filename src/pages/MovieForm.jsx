@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { v4 as uuidv4 } from 'uuid'
+import { useNavigate, useOutletContext } from "react-router-dom"
 
 function MovieForm() {
   const [title, setTitle] = useState("")
   const [time, setTime] = useState("")
   const [genres, setGenres] = useState("")
+  const navigate = useNavigate()
+  const { director, setDirectors, directors } = useOutletContext() // received from DirectorCard
 
-  // Replace me
-  const director = null
-  
   if (!director) { return <h2>Director not found.</h2>}
 
   const handleSubmit = (e) => {
@@ -19,7 +19,8 @@ function MovieForm() {
       time: parseInt(time),
       genres: genres.split(",").map((genre) => genre.trim()),
     }
-    fetch(`http://localhost:4000/directors/${id}`, {
+    // was using an undefined "id" before -- now using director.id from context
+    fetch(`http://localhost:4000/directors/${director.id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json"
@@ -32,8 +33,9 @@ function MovieForm() {
     })
     .then(data => {
       console.log(data)
-      // handle context/state changes
-      // navigate to newly created movie page
+      // update the shared directors state so the new movie shows up everywhere without a refetch
+      setDirectors(directors.map(d => d.id === data.id ? data : d))
+      navigate(`/directors/${director.id}/movies/${newMovie.id}`)
     })
     .catch(console.log)
   }
@@ -70,4 +72,3 @@ function MovieForm() {
 }
 
 export default MovieForm
-
