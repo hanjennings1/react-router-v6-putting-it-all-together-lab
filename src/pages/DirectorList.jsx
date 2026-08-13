@@ -1,10 +1,11 @@
+import { Link, useOutletContext } from 'react-router-dom'
 
 const DirectorList = () => {
-    // Replace me
-    const directors = []
+    const { directors } = useOutletContext() // received from DirectorContainer's Outlet
 
+    // build a clickable list linking to each director's detail page
     const displayDirectors = directors.map(d => (
-        <li><a>{d.name}</a></li>
+        <li key={d.id}><Link to={`/directors/${d.id}`}>{d.name}</Link></li>
     ))
 
     return (

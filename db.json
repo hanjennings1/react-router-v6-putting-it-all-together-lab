@@ -119,6 +119,34 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Wes Anderson",
+      "bio": " is an American film director born in Houston, Texas. He is famous for his unique visual style, symmetrical framing, and quirky comedy-dramas. His notable movies include The Grand Budapest Hotel and Moonrise Kingdom.",
+      "movies": [
+        {
+          "id": "05e5cd2d-93bb-43a5-bea1-ac5f6b89cf0a",
+          "title": "Fantastic Mr. Fox",
+          "time": 87,
+          "genres": [
+            "Animation",
+            "Adventure",
+            "Comedy"
+          ]
+        },
+        {
+          "id": "236d7957-c0f6-430d-9759-97a8ff1a0f0e",
+          "title": "The Grand Budapest Hotel",
+          "time": 100,
+          "genres": [
+            "Comedy",
+            "Crime",
+            "Drama"
+          ]
+        }
+      ],
+      "id": "FRGQf18-B6g"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
