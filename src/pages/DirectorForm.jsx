@@ -24,7 +24,6 @@ function DirectorForm() {
     })
     .then(data => {
       console.log(data)
-      // handle context/state changes
       navigate(`/directors/${data.id}`) // redirect to the newly created director's page
     })
     .catch(console.log)
