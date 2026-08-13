@@ -8,10 +8,10 @@ import DirectorForm from "./pages/DirectorForm"
 import DirectorCard from "./pages/DirectorCard"
 import MovieForm from "./pages/MovieForm"
 import MovieCard from "./pages/MovieCard"
+import ErrorPage from "./pages/ErrorPage" // catch-all for unmatched routes
 
 const App = () => {
   return (
-    // BrowserRouter now lives here, so App is self-contained and testable on its own
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -26,6 +26,9 @@ const App = () => {
             <Route path="movies/:movieId" element={<MovieCard />} />
           </Route>
         </Route>
+
+        {/* wildcard route: matches ANY path not matched above, must stay last */}
+        <Route path="*" element={<ErrorPage />} />
       </Routes>
     </BrowserRouter>
   )
